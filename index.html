@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Doodle — by Me!</title>
+  <style>
+    :root{
+      --pink:#ff6fb1;--purple:#7a5cff;--yellow:#ffd166;--mint:#3cd6c9;--ink:#222;--paper:#fffdf9;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Emoji,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+    header{position:sticky;top:0;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;padding:12px 16px;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+    .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+    nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    nav .brand{font-weight:800;letter-spacing:.3px}
+    nav .links a{color:#fff;text-decoration:none;font-weight:600;padding:8px 10px;border-radius:10px}
+    nav .links a:hover{background:rgba(255,255,255,.2)}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:28px 0;align-items:center}
+    .hero h1{font-size:clamp(26px,5vw,44px);margin:0 0 8px}
+    .badge{display:inline-block;background:var(--yellow);color:#613f00;padding:6px 10px;border-radius:999px;font-weight:700;margin-bottom:10px}
+    .card{background:#fff;border:2px dashed #e7e1ff;border-radius:18px;padding:16px;box-shadow:0 6px 16px rgba(122,92,255,.08)}
+    h2{margin:24px 0 10px;font-size:clamp(20px,3.5vw,28px)}
+    .grid{display:grid;gap:14px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:850px){
+      .hero{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    }
+    .step{display:flex;gap:12px;align-items:flex-start;background:#fffdfc;border:1.5px solid #ffe5a3;border-radius:14px;padding:12px}
+    .step .num{flex:0 0 auto;background:var(--yellow);width:28px;height:28px;display:grid;place-items:center;border-radius:8px;font-weight:800}
+    .tools-list li{margin:6px 0}
+    .pill{display:inline-block;padding:6px 10px;background:var(--mint);color:#003a36;border-radius:999px;font-weight:700}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .gallery img{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;border:2px solid #f1eaff}
+    footer{margin:28px 0 80px;text-align:center;color:#666}
+    .btn{appearance:none;border:none;background:var(--purple);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px;cursor:pointer}
+    .btn.alt{background:var(--pink)}
+    .btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+    /* Doodle Pad */
+    .pad{background:#fff;border:2px solid #eee;border-radius:16px;padding:12px}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}
+    .controls label{font-size:14px}
+    .controls input[type=color], .controls input[type=range]{vertical-align:middle}
+    canvas{width:100%;height:420px;background:#fff;border:2px dashed #d7cffb;border-radius:12px;touch-action:none}
+    .sr-only{position:absolute;left:-10000px}
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <div class="brand" aria-label="Website name">✏️ How to Doodle — by Me!</div>
+        <div class="links" role="navigation">
+          <a href="#start">Start</a>
+          <a href="#tools">Tools</a>
+          <a href="#tutorials">Tutorials</a>
+          <a href="#pad">Doodle Pad</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#about">About</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="start">
+    <section class="hero">
+      <div>
+        <span class="badge" aria-label="fun badge">Kid‑Made • Super Fun • Easy</span>
+        <h1>Welcome to my doodle world! 🎨</h1>
+        <p>Hi! I'm <strong><span id="kid-name">an awesome kid</span></strong> and I love drawing little doodles. On this site I show <em>easy steps</em> so anyone can doodle cute things like cats, cupcakes, and rockets. Ready?</p>
+        <p>
+          <button class="btn" onclick="document.getElementById('tutorials').scrollIntoView({behavior:'smooth'})">Teach me a doodle</button>
+          <button class="btn ghost" onclick="document.getElementById('pad').scrollIntoView({behavior:'smooth'})">Open the Doodle Pad</button>
+        </p>
+      </div>
+      <div class="card" aria-label="preview drawings">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?q=80&w=800&auto=format&fit=crop" alt="Cute doodle notebook with colorful pens" style="width:100%;border-radius:14px"/>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>🧰 My Favorite Tools</h2>
+      <div class="card">
+        <ul class="tools-list">
+          <li><span class="pill">Paper</span> any sketchbook or printer paper</li>
+          <li><span class="pill">Pencil</span> and eraser for gentle lines</li>
+          <li><span class="pill">Markers</span> for bright colors</li>
+          <li><span class="pill">Crayons</span> for soft coloring</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tutorials">
+      <h2>📚 Step‑by‑Step Tutorials</h2>
+      <div class="grid cols-3">
+        <article class="card" aria-labelledby="cat-title">
+          <h3 id="cat-title">How to doodle a <strong>Cat</strong> 🐱</h3>
+          <div class="grid">
+            <div class="step"><div class="num" aria-hidden="true">1</div><div>Draw a circle for the head.</div></div>
+            <div class="step"><div class="num" aria-hidden="true">2</div><div>Add two pointy ears.</div></div>
+            <div class="step"><div class="num" aria-hidden="true">3</div><div>Two dots for eyes and a tiny triangle nose.</div></div>
+            <div class="step"><div class="num" aria-hidden="true">4</div><div>Curvy line for a smile and whiskers.</div></div>
+            <div class="step"><div class="num" aria-hidden="true">5</div><div>Draw a fluffy tail. Color it!</div></div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="cupcake-title">
+          <h3 id="cupcake-title">How to doodle a <strong>Cupcake</strong> 🧁</h3>
+          <div class="grid">
+            <div class="step"><div class="num">1</div><div>Draw a rounded cloud for frosting.</div></div>
+            <div class="step"><div class="num">2</div><div>Add a U‑shape cup below.</div></div>
+            <div class="step"><div class="num">3</div><div>Draw stripes on the cup.</div></div>
+            <div class="step"><div class="num">4</div><div>Add sprinkles and a cherry.</div></div>
+            <div class="step"><div class="num">5</div><div>Color with tasty colors.</div></div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="rocket-title">
+          <h3 id="rocket-title">How to doodle a <strong>Rocket</strong> 🚀</h3>
+          <div class="grid">
+            <div class="step"><div class="num">1</div><div>Long oval body.</div></div>
+            <div class="step"><div class="num">2</div><div>Pointy top and fins.</div></div>
+            <div class="step"><div class="num">3</div><div>Circle window.</div></div>
+            <div class="step"><div class="num">4</div><div>Flames at the bottom.</div></div>
+            <div class="step"><div class="num">5</div><div>Stars around it!</div></div>
+          </div>
+        </article>
+      </div>
+      <p style="margin-top:10px">Tip: Keep lines light first, then outline darker when you like it.</p>
+    </section>
+
+    <section id="pad">
+      <h2>✍️ Practice in the Doodle Pad</h2>
+      <div class="pad">
+        <div class="controls" aria-label="drawing controls">
+          <label>Color <input type="color" id="color" value="#222222" aria-label="pick a color"></label>
+          <label>Size <input type="range" id="size" min="2" max="40" value="6" aria-label="brush size"></label>
+          <button class="btn" id="erase" title="Eraser">Eraser</button>
+          <button class="btn alt" id="clear" title="Clear everything">Clear</button>
+          <button class="btn ghost" id="save" title="Save picture">Save</button>
+        </div>
+        <canvas id="board" aria-label="Drawing area"></canvas>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>🖼️ My Gallery</h2>
+      <div class="gallery" aria-live="polite">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=600&auto=format&fit=crop" alt="Bright doodle of shapes"/>
+        <img src="https://images.unsplash.com/photo-1544551763-7ef35a2b046f?q=80&w=600&auto=format&fit=crop" alt="Markers and sketchbook"/>
+        <img src="https://images.unsplash.com/photo-1523293915678-d126868e0f52?q=80&w=600&auto=format&fit=crop" alt="Cute cat doodle"/>
+      </div>
+      <p style="margin-top:10px">You can replace these pictures with your own later.</p>
+    </section>
+
+    <section id="about">
+      <h2>👋 About Me</h2>
+      <div class="card">
+        <p>Hi! I'm <strong contenteditable="true" aria-label="type your name">YOUR NAME</strong>. I started doodling when I was little and now I want to teach friends how to draw cute things.
+          My favorite color is <strong contenteditable="true">purple</strong> and my favorite snack is <strong contenteditable="true">strawberries</strong>.
+        </p>
+        <p><em>Note for grown‑ups:</em> This site is kid‑made. Please keep comments kind and no contact info is collected.</p>
+      </div>
+    </section>
+
+    <footer>
+      Made with ✏️ and ❤ by <span contenteditable="true">ME</span>. 
+    </footer>
+  </main>
+
+  <script>
+    // Doodle Pad logic (mouse + touch)
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const color = document.getElementById('color');
+    const size = document.getElementById('size');
+    const clearBtn = document.getElementById('clear');
+    const saveBtn = document.getElementById('save');
+    const eraseBtn = document.getElementById('erase');
+
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      const data = ctx.getImageData(0,0,canvas.width,canvas.height);
+      canvas.width = Math.floor(rect.width);
+      canvas.height = Math.floor(rect.height);
+      ctx.putImageData(data,0,0);
+    }
+    // initialize
+    setTimeout(resize,0);
+    window.addEventListener('resize', resize);
+
+    let drawing = false, lastX=0, lastY=0, erasing=false;
+
+    function startDraw(x,y){ drawing=true; lastX=x; lastY=y; }
+    function drawLine(x,y){
+      if(!drawing) return;
+      ctx.lineCap='round';
+      ctx.lineJoin='round';
+      ctx.lineWidth = parseInt(size.value,10);
+      ctx.strokeStyle = erasing ? '#ffffff' : color.value;
+      ctx.beginPath();
+      ctx.moveTo(lastX,lastY);
+      ctx.lineTo(x,y);
+      ctx.stroke();
+      lastX=x; lastY=y;
+    }
+    function stopDraw(){ drawing=false; }
+
+    // Mouse events
+    canvas.addEventListener('mousedown', e=>startDraw(e.offsetX,e.offsetY));
+    canvas.addEventListener('mousemove', e=>drawLine(e.offsetX,e.offsetY));
+    canvas.addEventListener('mouseup', stopDraw);
+    canvas.addEventListener('mouseleave', stopDraw);
+
+    // Touch events
+    canvas.addEventListener('touchstart', e=>{
+      const t=e.touches[0];
+      const r=canvas.getBoundingClientRect();
+      startDraw(t.clientX-r.left, t.clientY-r.top);
+      e.preventDefault();
+    }, {passive:false});
+    canvas.addEventListener('touchmove', e=>{
+      const t=e.touches[0];
+      const r=canvas.getBoundingClientRect();
+      drawLine(t.clientX-r.left, t.clientY-r.top);
+      e.preventDefault();
+    }, {passive:false});
+    canvas.addEventListener('touchend', stopDraw);
+
+    clearBtn.addEventListener('click', ()=>{ ctx.clearRect(0,0,canvas.width,canvas.height); });
+    saveBtn.addEventListener('click', ()=>{
+      const a=document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'my-doodle.png';
+      a.click();
+    });
+    eraseBtn.addEventListener('click', ()=>{ erasing = !erasing; eraseBtn.textContent = erasing? 'Draw' : 'Eraser'; });
+  </script>
+</body>
+</html>
